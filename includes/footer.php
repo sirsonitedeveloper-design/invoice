@@ -1,5 +1,4 @@
-<script>
-/*================================
+  <!-- /*================================
           content table
 =================================
 01) manage-firm.php
@@ -13,11 +12,90 @@
 09) customer-form.php
 10) subcategories.php
 11)  purity.php
-*/
+*/ -->
 
-  /*================================
-    01)  manage-firm.php
-  =================================*/
+<script>document.addEventListener("DOMContentLoaded", function () {
+
+  const searchInputs = document.querySelectorAll(
+    "#managefirmMainSearch, #prodlistxSearch, #custdashSearchInput"
+  );
+
+  if (searchInputs.length === 0) return;
+
+  searchInputs.forEach(input => {
+    input.addEventListener("input", function () {
+
+      const value = this.value.toLowerCase();
+
+      // TABLES
+      document.querySelectorAll("table tbody tr").forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(value) ? "" : "none";
+      });
+
+      // CARDS
+      document.querySelectorAll(
+        ".catgrid-card, .managefirm-card, .subcategories-card"
+      ).forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "" : "none";
+      });
+
+    });
+  });
+
+});</script>
+<!-- ============================global sech bar================================== -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("managefirmMainSearch");
+
+  if (!searchInput) return;
+
+  searchInput.addEventListener("input", function () {
+    const value = this.value.toLowerCase();
+
+    /* =========================
+       1. CATEGORY CARDS
+    ==========================*/
+    const cards = document.querySelectorAll(".catgrid-card");
+
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(value) ? "" : "none";
+    });
+
+    /* =========================
+       2. TABLE ROWS
+    ==========================*/
+    const rows = document.querySelectorAll("table tbody tr");
+
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(value) ? "" : "none";
+    });
+
+    /* =========================
+       3. GENERIC CARDS (future use)
+    ==========================*/
+    const genericCards = document.querySelectorAll(
+      ".managefirm-card, .custdash-template-card, .subcategories-card"
+    );
+
+    genericCards.forEach(item => {
+      const text = item.innerText.toLowerCase();
+      item.style.display = text.includes(value) ? "" : "none";
+    });
+
+  });
+});
+</script>
+
+
+
+<!-- ====================productlist on sidebar====================== -->
+
+  <script>
   (function() {
     const firms = [{
         id: 1,
@@ -99,8 +177,7 @@
       document.querySelectorAll("[data-edit]").forEach(function(btn) {
         btn.addEventListener("click", function() {
           const id = btn.getAttribute("data-edit");
-          window.location.href = "#?id=" + encodeURIComponent(id);
-        });
+window.location.href = "edit-firm.php?id=" + encodeURIComponent(id);        });
       });
 
       document.querySelectorAll("[data-delete]").forEach(function(btn) {
@@ -351,7 +428,7 @@
   /*================================
     04)  product-list.php start
 =================================*/
-<script>
+
   /*=============================
    05) product-details-page.php
   ===============================*/
@@ -373,16 +450,6 @@
     }
   });
 </script>
-</script>
-
-<script>
-  /*=============================
-   05) product-details-page.php
-  ===============================*/
-  
-</script>
-
-
 
 <script>
   /*================================
@@ -445,29 +512,26 @@
 =================================*/
 
 
-    (function () {
-      const categoryDetailsModal = document.getElementById("categoryDetailsModal");
-      const categoryDetailsCloseIcon = document.getElementById("categoryDetailsCloseIcon");
-      const categoryDetailsBottomClose = document.getElementById("categoryDetailsBottomClose");
+  (function() {
+    const categoryDetailsModal = document.getElementById("categoryDetailsModal");
+    const categoryDetailsCloseIcon = document.getElementById("categoryDetailsCloseIcon");
+    const categoryDetailsBottomClose = document.getElementById("categoryDetailsBottomClose");
 
-      function closeCategoryDetailsModal() {
-        if (categoryDetailsModal) {
-          categoryDetailsModal.style.display = "none";
-        }
+    function closeCategoryDetailsModal() {
+      if (categoryDetailsModal) {
+        categoryDetailsModal.style.display = "none";
       }
+    }
 
-      if (categoryDetailsCloseIcon) {
-        categoryDetailsCloseIcon.addEventListener("click", closeCategoryDetailsModal);
-      }
+    if (categoryDetailsCloseIcon) {
+      categoryDetailsCloseIcon.addEventListener("click", closeCategoryDetailsModal);
+    }
 
-      if (categoryDetailsBottomClose) {
-        categoryDetailsBottomClose.addEventListener("click", closeCategoryDetailsModal);
-      }
-    })();
-  </script>
-
-
-
+    if (categoryDetailsBottomClose) {
+      categoryDetailsBottomClose.addEventListener("click", closeCategoryDetailsModal);
+    }
+  })();
+</script>
 
 <script>
   /*================================
@@ -640,296 +704,294 @@
 </script>
 
 <script>
-
   /*================================
           12) purity.php
   =================================*/
-    function deletePurity(button) {
-      const row = button.closest("tr");
-      if (!row) return;
+  function deletePurity(button) {
+    const row = button.closest("tr");
+    if (!row) return;
 
-      const ok = confirm("Are you sure you want to delete this purity?");
-      if (!ok) return;
+    const ok = confirm("Are you sure you want to delete this purity?");
+    if (!ok) return;
 
-      row.remove();
-    }
-  </script>
+    row.remove();
+  }
+</script>
 
 <script>
   document.querySelectorAll(".dropdown").forEach(dropdown => {
-    dropdown.addEventListener("click", function (e) {
-        e.stopPropagation();
+    dropdown.addEventListener("click", function(e) {
+      e.stopPropagation();
 
-        document.querySelectorAll(".dropdown").forEach(d => {
-            if (d !== dropdown) d.classList.remove("active");
-        });
+      document.querySelectorAll(".dropdown").forEach(d => {
+        if (d !== dropdown) d.classList.remove("active");
+      });
 
-        this.classList.toggle("active");
+      this.classList.toggle("active");
     });
-});
-
-document.addEventListener("click", () => {
-    document.querySelectorAll(".dropdown").forEach(d => {
-        d.classList.remove("active");
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  const ctx = document.getElementById('salesChart');
-
-  if (window.myChart) {
-    window.myChart.destroy();
-  }
-
-  window.myChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-      datasets: [{
-        label: 'Earnings',
-        data: [12000, 15000, 18000, 22000, 25000, 28000],
-        borderColor: '#3b82f6',
-        borderWidth: 3,
-        tension: 0.4,
-        // borderDash: [6],
-        pointRadius: 5
-      }]
-    },
-    options: {
-      plugins: {
-        legend: {
-          display: false
-        }
-      },
-      scales: {
-        x: {
-          grid: {
-            borderDash: [4, 4]
-          }
-        },
-        y: {
-          grid: {
-            borderDash: [4, 4]
-          }
-        }
-      }
-    }
   });
 
-  
-  const ctx2 = document.getElementById('donutChart');
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".dropdown").forEach(d => {
+      d.classList.remove("active");
+    });
+  });
 
-new Chart(ctx2, {
-  type: 'doughnut',
-  data: {
-    labels: ['Gold', 'Silver', 'Diamond'],
-    datasets: [{
-      data: [45, 30, 25],
-      backgroundColor: [
-        '#c9a227',  // gold
-        '#bdbdbd',  // silver
-        '#9bd3e0'   // diamond (light blue)
-      ],
+  document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById('salesChart');
 
-      // 🔥 THIS CREATES GAP BETWEEN SEGMENTS
-      borderWidth: 6,
-      borderColor: '#fff',
-
-      // 🔥 THIS MAKES RING THICKNESS
-      cutout: '65%'
-    }]
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: {
-        display: false // you already have custom legend
-      }
+    if (window.myChart) {
+      window.myChart.destroy();
     }
+
+    window.myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Earnings',
+          data: [12000, 15000, 18000, 22000, 25000, 28000],
+          borderColor: '#3b82f6',
+          borderWidth: 3,
+          tension: 0.4,
+          // borderDash: [6],
+          pointRadius: 5
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              borderDash: [4, 4]
+            }
+          },
+          y: {
+            grid: {
+              borderDash: [4, 4]
+            }
+          }
+        }
+      }
+    });
+
+
+    const ctx2 = document.getElementById('donutChart');
+
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Gold', 'Silver', 'Diamond'],
+        datasets: [{
+          data: [45, 30, 25],
+          backgroundColor: [
+            '#c9a227', // gold
+            '#bdbdbd', // silver
+            '#9bd3e0' // diamond (light blue)
+          ],
+
+          // 🔥 THIS CREATES GAP BETWEEN SEGMENTS
+          borderWidth: 6,
+          borderColor: '#fff',
+
+          // 🔥 THIS MAKES RING THICKNESS
+          cutout: '65%'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false // you already have custom legend
+          }
+        }
+      }
+    });
+  });
+
+  function toggleMenu(e, el) {
+    e.preventDefault();
+
+    const submenu = el.nextElementSibling;
+
+    submenu.classList.toggle("active");
+    el.classList.toggle("active");
   }
-});
-});
 
-function toggleMenu(e, el) {
-  e.preventDefault();
-
-  const submenu = el.nextElementSibling;
-
-  submenu.classList.toggle("active");
-  el.classList.toggle("active");
-}
-
-function setActive(event, el) {
+  function setActive(event, el) {
     // event.preventDefault();
 
     document.querySelectorAll('.menu-item').forEach(item => {
-        item.classList.remove('active');
+      item.classList.remove('active');
     });
 
     el.classList.add('active');
-}
-
-
-
-function deleteRow(element) {
-  // get the row (tr)
-  const row = element.closest("tr");
-
-  // optional confirm
-  if (confirm("Are you sure you want to delete this packet?")) {
-    row.remove();
   }
-}
-function goBack() {
-  window.location.href = "packet.php"; // your packets page
-}
 
-function toggleMenu(event, el) {
-  event.preventDefault();
 
-  const submenu = el.nextElementSibling;
 
-  // Close others
-  document.querySelectorAll('.submenu').forEach(menu => {
-    if (menu !== submenu) {
-      menu.classList.remove('active');
+  function deleteRow(element) {
+    // get the row (tr)
+    const row = element.closest("tr");
+
+    // optional confirm
+    if (confirm("Are you sure you want to delete this packet?")) {
+      row.remove();
     }
-  });
+  }
 
-  // Toggle current
-  submenu.classList.toggle('active');
-}
+  function goBack() {
+    window.location.href = "packet.php"; // your packets page
+  }
 
+  function toggleMenu(event, el) {
+    event.preventDefault();
 
+    const submenu = el.nextElementSibling;
 
+    // Close others
+    document.querySelectorAll('.submenu').forEach(menu => {
+      if (menu !== submenu) {
+        menu.classList.remove('active');
+      }
+    });
+
+    // Toggle current
+    submenu.classList.toggle('active');
+  }
 </script>
+
 <!-- =========================transaction filter========================== -->
- <script>
-const filterBtn = document.getElementById("custdashFilterBtn");
-const filterPanel = document.getElementById("custdashFilterPanel");
-const applyBtn = document.getElementById("custdashApplyFilter");
-const resetBtn = document.getElementById("custdashResetFilter");
-const select = document.getElementById("custdashCityFilter");
-const rows = document.querySelectorAll(".custdash-table tbody tr");
+<script>
+  const filterBtn = document.getElementById("custdashFilterBtn");
+  const filterPanel = document.getElementById("custdashFilterPanel");
+  const applyBtn = document.getElementById("custdashApplyFilter");
+  const resetBtn = document.getElementById("custdashResetFilter");
+  const select = document.getElementById("custdashCityFilter");
+  const rows = document.querySelectorAll(".custdash-table tbody tr");
 
-// Toggle panel
-filterBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  filterPanel.classList.toggle("show");
-});
+  // Toggle panel
+  filterBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    filterPanel.classList.toggle("show");
+  });
 
-// Close outside
-document.addEventListener("click", (e) => {
-  if (!filterBtn.contains(e.target) && !filterPanel.contains(e.target)) {
-    filterPanel.classList.remove("show");
-  }
-});
-
-// Apply filter
-applyBtn.addEventListener("click", () => {
-  const value = select.value;
-
-  rows.forEach(row => {
-    const statusEl = row.querySelector(".status1");
-    if (!statusEl) return;
-
-    const status1 = statusEl.innerText.trim();
-
-    if (value === "all" || status1 === value) {
-      row.style.display = "";
-    } else {
-      row.style.display = "none";
+  // Close outside
+  document.addEventListener("click", (e) => {
+    if (!filterBtn.contains(e.target) && !filterPanel.contains(e.target)) {
+      filterPanel.classList.remove("show");
     }
   });
 
-  filterPanel.classList.remove("show");
-});
+  // Apply filter
+  applyBtn.addEventListener("click", () => {
+    const value = select.value;
 
-// Reset filter
-resetBtn.addEventListener("click", () => {
-  select.value = "all";
+    rows.forEach(row => {
+      const statusEl = row.querySelector(".status1");
+      if (!statusEl) return;
 
-  rows.forEach(row => row.style.display = "");
+      const status1 = statusEl.innerText.trim();
 
-  filterPanel.classList.remove("show");
-});
+      if (value === "all" || status1 === value) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+
+    filterPanel.classList.remove("show");
+  });
+
+  // Reset filter
+  resetBtn.addEventListener("click", () => {
+    select.value = "all";
+
+    rows.forEach(row => row.style.display = "");
+
+    filterPanel.classList.remove("show");
+  });
 </script>
 
 <!-- ===============================day book======================== -->
- <script>
-function toggleDateDropdown() {
-  const dropdown = document.getElementById("dateDropdown");
-  dropdown.style.display =
-    dropdown.style.display === "block" ? "none" : "block";
-}
+<script>
+  function toggleDateDropdown() {
+    const dropdown = document.getElementById("dateDropdown");
+    dropdown.style.display =
+      dropdown.style.display === "block" ? "none" : "block";
+  }
 
-function handleDate(date) {
-  alert("Selected Date: " + date);
-}
+  function handleDate(date) {
+    alert("Selected Date: " + date);
+  }
 </script>
 
 <!-- ===========================================customer transaction============================ -->
- <script>
-/* APPLY FILTER */
-function applyFilter() {
-  let type = document.getElementById("typeFilter").value;
-  let rows = document.querySelectorAll("#customerTable tbody tr");
+<script>
+  /* APPLY FILTER */
+  function applyFilter() {
+    let type = document.getElementById("typeFilter").value;
+    let rows = document.querySelectorAll("#customerTable tbody tr");
 
-  rows.forEach(row => {
-    let cellText = row.children[1].innerText.trim();
+    rows.forEach(row => {
+      let cellText = row.children[1].innerText.trim();
 
-    if (type === "" || cellText === type) {
+      if (type === "" || cellText === type) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+
+    document.getElementById("custdashFilterPanel").style.display = "none";
+  }
+
+  /* RESET FILTER */
+  function resetFilter() {
+    document.getElementById("typeFilter").value = "";
+
+    let rows = document.querySelectorAll("#customerTable tbody tr");
+    rows.forEach(row => {
       row.style.display = "";
-    } else {
-      row.style.display = "none";
-    }
-  });
-
-  document.getElementById("custdashFilterPanel").style.display = "none";
-}
-
-/* RESET FILTER */
-function resetFilter() {
-  document.getElementById("typeFilter").value = "";
-
-  let rows = document.querySelectorAll("#customerTable tbody tr");
-  rows.forEach(row => {
-    row.style.display = "";
-  });
-}
+    });
+  }
 </script>
 <script>
-/* APPLY FILTER */
-function applyFilter() {
-  let type = document.getElementById("typeFilter").value;
-  let rows = document.querySelectorAll("#customerTable tbody tr");
+  /* APPLY FILTER */
+  function applyFilter() {
+    let type = document.getElementById("typeFilter").value;
+    let rows = document.querySelectorAll("#customerTable tbody tr");
 
-  rows.forEach(row => {
-    let cellText = row.children[1].innerText.trim();
+    rows.forEach(row => {
+      let cellText = row.children[1].innerText.trim();
 
-    if (type === "" || cellText === type) {
+      if (type === "" || cellText === type) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+
+    document.getElementById("custdashFilterPanel").style.display = "none";
+  }
+
+  /* RESET FILTER */
+  function resetFilter() {
+    document.getElementById("typeFilter").value = "";
+
+    let rows = document.querySelectorAll("#customerTable tbody tr");
+    rows.forEach(row => {
       row.style.display = "";
-    } else {
-      row.style.display = "none";
-    }
-  });
-
-  document.getElementById("custdashFilterPanel").style.display = "none";
-}
-
-/* RESET FILTER */
-function resetFilter() {
-  document.getElementById("typeFilter").value = "";
-
-  let rows = document.querySelectorAll("#customerTable tbody tr");
-  rows.forEach(row => {
-    row.style.display = "";
-  });
-}
+    });
+  }
 </script>
 
 <!-- ========================templates============================ -->
- <script id="template-click-js">
+<script id="template-click-js">
   const cards = document.querySelectorAll('.custdash-template-card');
 
   cards.forEach(card => {
@@ -944,3 +1006,409 @@ function resetFilter() {
     });
   });
 </script>
+
+<script>
+  function openPreview(page) {
+    window.location.href = page;
+  }
+</script>
+
+<!-- =====================================catergory details page============================ -->
+<script>
+  function openCategory(category) {
+    window.location.href = "category-details.php?category=" + category;
+  }
+</script>
+<!-- =============================================modal=============================== -->
+<script>
+  function openModal() {
+  document.getElementById("expenseModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("expenseModal").style.display = "none";
+}
+
+/* CLOSE ON OUTSIDE CLICK */
+window.onclick = function(e) {
+  let modal = document.getElementById("expenseModal");
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+}
+</script>
+<script>
+function openModal(e) {
+  if (e) e.stopPropagation(); // ✅ STOP card click
+
+  document.getElementById("expenseModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("expenseModal").style.display = "none";
+}
+</script>
+<!-- ==============================================transaction======================================= -->
+
+<script>
+  (function () {
+    const tableBody = document.getElementById("custtrxTbody");
+
+    document.querySelectorAll(".custtrx-delete-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const row = this.closest("tr");
+        if (row && confirm("Delete this transaction?")) {
+          row.remove();
+        }
+      });
+    });
+
+    document.querySelectorAll(".custtrx-refund-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const row = this.closest("tr");
+        if (!row) return;
+
+        const typeBadge = row.querySelector(".custtrx-badge");
+        if (typeBadge) {
+          typeBadge.textContent = "Advance Refund";
+          typeBadge.classList.remove("custtrx-badge-receipt");
+          typeBadge.classList.add("custtrx-badge-refund");
+        }
+
+        this.remove();
+        alert("Refund action completed.");
+      });
+    });
+
+    const filterBtn = document.getElementById("custtrxFilterBtn");
+    if (filterBtn) {
+      filterBtn.addEventListener("click", function () {
+        alert("Filter button clicked.");
+      });
+    }
+
+    const downloadBtn = document.getElementById("custtrxDownloadBtn");
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        alert("Download button clicked.");
+      });
+    }
+
+    const printBtn = document.getElementById("custtrxPrintBtn");
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    const addBtn = document.getElementById("custtrxAddBtn");
+    if (addBtn) {
+      addBtn.addEventListener("click", function () {
+      });
+    }
+  })();
+</script>
+
+<!-- ===============================add transaction============================================ -->
+ 
+<script>
+  (function () {
+    const form = document.getElementById("newcusttrxForm");
+    const cancelBtn = document.getElementById("newcusttrxCancelBtn");
+    const filterBtn = document.getElementById("newcusttrxFilterBtn");
+    const downloadBtn = document.getElementById("newcusttrxDownloadBtn");
+    const printBtn = document.getElementById("newcusttrxPrintBtn");
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const customer = document.getElementById("newcusttrxCustomer");
+        const date = document.getElementById("newcusttrxDate");
+        const type = document.getElementById("newcusttrxType");
+        const method = document.getElementById("newcusttrxMethod");
+        const amount = document.getElementById("newcusttrxAmount");
+
+        if (!customer.value.trim()) {
+          alert("Please choose customer.");
+          customer.focus();
+          return;
+        }
+
+        if (!date.value.trim()) {
+          alert("Please select transaction date.");
+          date.focus();
+          return;
+        }
+
+        if (!type.value.trim()) {
+          alert("Please select transaction type.");
+          type.focus();
+          return;
+        }
+
+        if (!method.value.trim()) {
+          alert("Please select payment method.");
+          method.focus();
+          return;
+        }
+
+        if (!amount.value || Number(amount.value) < 0) {
+          alert("Please enter valid amount.");
+          amount.focus();
+          return;
+        }
+
+        alert("Transaction saved successfully.");
+      });
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", function () {
+        form.reset();
+        document.getElementById("newcusttrxDate").value = "2026-04-09";
+        document.getElementById("newcusttrxAmount").value = "0.00";
+        document.getElementById("newcusttrxRef").value = "Ref No";
+        document.getElementById("newcusttrxNarration").value = "Description/Notes";
+      });
+    }
+
+    if (filterBtn) {
+      filterBtn.addEventListener("click", function () {
+        alert("Filter button clicked.");
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener("click", function () {
+        alert("Download button clicked.");
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  })();
+</script>
+
+<!-- ==================================trail-balanece==================== -->
+
+</style>
+
+<script>
+(function () {
+  const filterBtn = document.getElementById("trialbalxFilterBtn");
+  const resetBtn = document.getElementById("trialbalxResetBtn");
+  const fromDate = document.getElementById("trialbalxFromDate");
+  const toDate = document.getElementById("trialbalxToDate");
+  const tbody = document.getElementById("trialbalxTbody");
+  const totalDebitEl = document.getElementById("trialbalxTotalDebit");
+  const totalCreditEl = document.getElementById("trialbalxTotalCredit");
+
+  if (!tbody) return;
+
+  const allRows = Array.from(tbody.querySelectorAll("tr"));
+  const dataRows = allRows.filter(function (row) {
+    return !row.classList.contains("trialbalx-total-row");
+  });
+
+  function activateRow(clickedRow) {
+    dataRows.forEach(function (row) {
+      row.classList.remove("trialbalx-active-row");
+    });
+    clickedRow.classList.add("trialbalx-active-row");
+  }
+
+  dataRows.forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      if (e.target.tagName.toLowerCase() === "a") {
+        e.preventDefault();
+      }
+      activateRow(this);
+    });
+  });
+
+  function parseDateValue(value) {
+    if (!value) return null;
+    return new Date(value + "T00:00:00");
+  }
+
+  function parseAmount(text) {
+    return parseFloat(String(text).replace(/,/g, "")) || 0;
+  }
+
+  function formatAmount(num) {
+    return num.toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function updateTotals() {
+    let totalDebit = 0;
+    let totalCredit = 0;
+
+    dataRows.forEach(function (row) {
+      if (!row.classList.contains("trialbalx-hidden-row")) {
+        const debitCell = row.querySelector(".trialbalx-debit");
+        const creditCell = row.querySelector(".trialbalx-credit");
+
+        totalDebit += parseAmount(debitCell ? debitCell.textContent : 0);
+        totalCredit += parseAmount(creditCell ? creditCell.textContent : 0);
+      }
+    });
+
+    totalDebitEl.textContent = formatAmount(totalDebit);
+    totalCreditEl.textContent = formatAmount(totalCredit);
+  }
+
+  if (filterBtn) {
+    filterBtn.addEventListener("click", function () {
+      const fromVal = parseDateValue(fromDate.value);
+      const toVal = parseDateValue(toDate.value);
+
+      if (!fromVal && !toVal) {
+        alert("Please select From Date or To Date.");
+        return;
+      }
+
+      if (fromVal && toVal && fromVal > toVal) {
+        alert("From Date should not be greater than To Date.");
+        return;
+      }
+
+      let visibleCount = 0;
+
+      dataRows.forEach(function (row) {
+        const rowDateValue = row.getAttribute("data-date");
+        const rowDate = parseDateValue(rowDateValue);
+        let isVisible = true;
+
+        if (fromVal && rowDate && rowDate < fromVal) {
+          isVisible = false;
+        }
+
+        if (toVal && rowDate && rowDate > toVal) {
+          isVisible = false;
+        }
+
+        if (isVisible) {
+          row.classList.remove("trialbalx-hidden-row");
+          visibleCount++;
+        } else {
+          row.classList.add("trialbalx-hidden-row");
+          row.classList.remove("trialbalx-active-row");
+        }
+      });
+
+      updateTotals();
+
+      if (visibleCount === 0) {
+        alert("No records found for selected date range.");
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      fromDate.value = "";
+      toDate.value = "";
+
+      dataRows.forEach(function (row) {
+        row.classList.remove("trialbalx-hidden-row");
+        row.classList.remove("trialbalx-active-row");
+      });
+
+      const defaultRow = tbody.querySelector('tr[data-name="Silver Sales"]');
+      if (defaultRow) {
+        defaultRow.classList.add("trialbalx-active-row");
+      }
+
+      updateTotals();
+    });
+  }
+
+  updateTotals();
+})();
+</script>
+
+
+<!-- ==============================profit and loss================================= -->
+ <script>
+    const plstmtCtx = document.getElementById('plstmtProfitChart').getContext('2d');
+
+    new Chart(plstmtCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          data: [45000, 52000, 48000, 61000, 58000, 68000],
+          backgroundColor: '#4a9ddd',
+          borderRadius: 4,
+          borderSkipped: false,
+          barPercentage: 0.85,
+          categoryPercentage: 0.9
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return ' ₹' + context.raw.toLocaleString('en-IN');
+              }
+            }
+          }
+        },
+        layout: {
+          padding: {
+            top: 4,
+            right: 4,
+            bottom: 0,
+            left: 0
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              display: true,
+              color: '#edf1f5',
+              drawBorder: false
+            },
+            ticks: {
+              color: '#7f8b9c',
+              font: {
+                size: 13
+              }
+            }
+          },
+          y: {
+            min: 0,
+            max: 80000,
+            ticks: {
+              stepSize: 20000,
+              color: '#7f8b9c',
+              font: {
+                size: 13
+              },
+              callback: function(value) {
+                return value.toString();
+              }
+            },
+            grid: {
+              color: '#edf1f5',
+              drawBorder: false
+            }
+          }
+        }
+      }
+    });
+  </script>

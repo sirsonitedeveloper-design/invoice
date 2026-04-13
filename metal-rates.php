@@ -5,10 +5,19 @@
 
   <main class="managefirm-main">
     <?php include 'includes/main.php'; ?>
-    <div class="metalrates-page">
+    
 
-      <h2 class="metalrates-title">Metal Rates</h2>
-      <p class="metalrates-subtitle">Update daily metal rates</p>
+   <div class="subcategories-page">
+            <div class="subcategories-head">
+                <div class="subcategories-head-left">
+                    <h1 class="subcategories-title">Metal Rates</h1>
+                    <p class="subcategories-subtitle">Update daily metal rates</p>
+                </div>
+                
+      <button  class="catgrid-add-btn" onclick="openModal()">+ Add Metal Rates</button>
+<?php include 'Metal-Rates-modal.php'; ?>
+</div>
+
 
       <div class="metalrates-grid">
 

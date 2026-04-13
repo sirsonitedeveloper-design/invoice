@@ -8,8 +8,7 @@
       </svg>
     </button>
     <div class="managefirm-search">
-      <input type="text" placeholder="Search..." />
-      <svg viewBox="0 0 24 24">
+<input type="text" id="managefirmMainSearch" placeholder="Search..." />   <svg viewBox="0 0 24 24">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="M20 20l-3.5-3.5"></path>
       </svg>
@@ -42,6 +41,7 @@
 
     <!-- Admin dropdown -->
     <div class="managefirm-dropdown" id="managefirmAdminDrop">
+
       <button class="managefirm-dropdown-btn managefirm-user" type="button" id="managefirmAdminBtn">
         <div class="managefirm-user-avatar">A</div>
         <div class="managefirm-user-text">

@@ -406,7 +406,7 @@ $sidebarActive = isset($sidebarActive)
             <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="Invoice-List.php" class="<?= $sidebarActive === 'Invoice-List.php' ? 'active' : ''; ?>">
+                 <a href="Invoice-List.php" class="<?= $sidebarActive === 'Invoice-List' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.5026 1.66699H5.0026C4.56058 1.66699 4.13665 1.84259 3.82409 2.15515C3.51153 2.46771 3.33594 2.89163 3.33594 3.33366V16.667C3.33594 17.109 3.51153 17.5329 3.82409 17.8455C4.13665 18.1581 4.56058 18.3337 5.0026 18.3337H15.0026C15.4446 18.3337 15.8686 18.1581 16.1811 17.8455C16.4937 17.5329 16.6693 17.109 16.6693 16.667V5.83366L12.5026 1.66699Z" stroke="black" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -424,9 +424,9 @@ $sidebarActive = isset($sidebarActive)
             </li>
 
              <li>
-                <a href="#">
+                <!-- <a href="#"> -->
 
-                 <!-- <a href="Invoice-Templates.php" class="<?= $sidebarActive === 'Invoice-Templates.php' ? 'active' : ''; ?>"> -->
+                 <a href="Invoice-Templates.php" class="<?= $sidebarActive === 'Invoice-Templates' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M3.33594 1.66699V18.3337L5.0026 17.5003L6.66927 18.3337L8.33594 17.5003L10.0026 18.3337L11.6693 17.5003L13.3359 18.3337L15.0026 17.5003L16.6693 18.3337V1.66699L15.0026 2.50033L13.3359 1.66699L11.6693 2.50033L10.0026 1.66699L8.33594 2.50033L6.66927 1.66699L5.0026 2.50033L3.33594 1.66699Z"
@@ -457,7 +457,7 @@ Invoice Templates                </a>
             <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="Invoice-List.php" class="<?= $sidebarActive === 'Invoice-List.php' ? 'active' : ''; ?>">
+                 <a href="trail-balance.php" class="<?= $sidebarActive === 'Invoice-List' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M15.0026 1.66699H5.0026C4.08213 1.66699 3.33594 2.41318 3.33594 3.33366V16.667C3.33594 17.5875 4.08213 18.3337 5.0026 18.3337H15.0026C15.9231 18.3337 16.6693 17.5875 16.6693 16.667V3.33366C16.6693 2.41318 15.9231 1.66699 15.0026 1.66699Z" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -481,7 +481,7 @@ Invoice Templates                </a>
              <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="ledger.php" class="<?= $sidebarActive === 'Invoice-Templates.php' ? 'ledger' : ''; ?>">
+                 <a href="ledger.php" class="<?= $sidebarActive === 'Invoice-Templates' ? 'ledger' : ''; ?>">
                     <span class="managefirm-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M10 5.83301V17.4997" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -497,7 +497,7 @@ Ledger            </a>
             <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="dayBook.php" class="<?= $sidebarActive === 'Invoice-Templates.php' ? 'dayBook' : ''; ?>">
+                 <a href="dayBook.php" class="<?= $sidebarActive === 'Invoice-Templates' ? 'dayBook' : ''; ?>">
                     <span class="managefirm-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6.66406 1.66699V5.00033" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -515,7 +515,7 @@ Day Book            </a>
              <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="expenses.php" class="<?= $sidebarActive === 'expenses.php' ? 'active' : ''; ?>">
+                 <a href="expenses.php" class="<?= $sidebarActive === 'expenses' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M10 1.66699V18.3337" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -531,7 +531,7 @@ Expenses          </a>
              <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="balance.php" class="<?= $sidebarActive === 'balance.php' ? 'active' : ''; ?>">
+                 <a href="balance.php" class="<?= $sidebarActive === 'balance' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M17.5008 9.99969C17.9608 9.99969 18.3383 9.62552 18.2925 9.16802C18.1004 7.25483 17.2526 5.46694 15.8928 4.10746C14.533 2.74797 12.7449 1.90055 10.8317 1.70886C10.3733 1.66302 10 2.04052 10 2.50052V9.16719C10 9.3882 10.0878 9.60016 10.2441 9.75644C10.4004 9.91273 10.6123 10.0005 10.8333 10.0005L17.5008 9.99969Z" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -547,7 +547,7 @@ Expenses          </a>
              <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="profit-loss.php" class="<?= $sidebarActive === 'profit-loss.php' ? 'active' : ''; ?>">
+                 <a href="profit-loss.php" class="<?= $sidebarActive === 'profit-loss' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.3307 14.1663L11.2474 7.08301L7.08073 11.2497L1.66406 5.83301" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -563,7 +563,7 @@ Profit & Loss         </a>
              <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="customer-transactions.php" class="<?= $sidebarActive === 'customer-transactions.php' ? 'active' : ''; ?>">
+                 <a href="customer-transactions.php" class="<?= $sidebarActive === 'customer-transactions' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M13.3307 17.5V15.8333C13.3307 14.9493 12.9795 14.1014 12.3544 13.4763C11.7293 12.8512 10.8815 12.5 9.9974 12.5H4.9974C4.11334 12.5 3.26549 12.8512 2.64037 13.4763C2.01525 14.1014 1.66406 14.9493 1.66406 15.8333V17.5" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -590,7 +590,7 @@ Customer Transactions          </a>
             <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="available-stock.php" class="<?= $sidebarActive === 'available-stock.php' ? 'active' : ''; ?>">
+                 <a href="available-stock.php" class="<?= $sidebarActive === 'available-stock' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.3307 6.95845V16.6668C18.3307 17.1088 18.1551 17.5327 17.8426 17.8453C17.53 18.1579 17.1061 18.3334 16.6641 18.3334H3.33073C2.8887 18.3334 2.46478 18.1579 2.15222 17.8453C1.83966 17.5327 1.66406 17.1088 1.66406 16.6668V6.95845C1.6654 6.62607 1.76609 6.30169 1.9532 6.02697C2.1403 5.75226 2.40527 5.53976 2.71406 5.41678L9.38073 2.75012C9.77672 2.59241 10.2181 2.59241 10.6141 2.75012L17.2807 5.41678C17.5895 5.53976 17.8545 5.75226 18.0416 6.02697C18.2287 6.30169 18.3294 6.62607 18.3307 6.95845Z" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -609,7 +609,7 @@ Customer Transactions          </a>
               <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="sold-stock.php" class="<?= $sidebarActive === 'sold-stock.php' ? 'active' : ''; ?>">
+                 <a href="sold-stock.php" class="<?= $sidebarActive === 'sold-stock' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M13.3359 13.3337L15.0026 15.0003L18.3359 11.667" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -627,7 +627,7 @@ Customer Transactions          </a>
               <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="stock-summary.php" class="<?= $sidebarActive === 'stock-summary.php' ? 'active' : ''; ?>">
+                 <a href="stock-summary.php" class="<?= $sidebarActive === 'stock-summary' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.4974 1.66699H7.4974C7.03716 1.66699 6.66406 2.04009 6.66406 2.50033V4.16699C6.66406 4.62723 7.03716 5.00033 7.4974 5.00033H12.4974C12.9576 5.00033 13.3307 4.62723 13.3307 4.16699V2.50033C13.3307 2.04009 12.9576 1.66699 12.4974 1.66699Z" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -647,7 +647,7 @@ Customer Transactions          </a>
               <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="old-metal.php" class="<?= $sidebarActive === 'old-metal.php' ? 'active' : ''; ?>">
+                 <a href="old-metal.php" class="<?= $sidebarActive === 'old-metal' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6.66406 11.667C9.42549 11.667 11.6641 9.42842 11.6641 6.66699C11.6641 3.90557 9.42549 1.66699 6.66406 1.66699C3.90264 1.66699 1.66406 3.90557 1.66406 6.66699C1.66406 9.42842 3.90264 11.667 6.66406 11.667Z" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -670,7 +670,7 @@ Customer Transactions          </a>
             <li>
                 <!-- <a href="transaction.php"> -->
 
-                 <a href="available-stock.php" class="<?= $sidebarActive === 'available-stock.php' ? 'active' : ''; ?>">
+                 <a href="available-stock.php" class="<?= $sidebarActive === 'available-stock' ? 'active' : ''; ?>">
                     <span class="managefirm-icon">
                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7.5 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H7.5" stroke="#364153" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
