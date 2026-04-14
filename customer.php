@@ -88,12 +88,12 @@
                   <td>
 
                     <div class="custdash-actions">
-                      <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
+                      <!-- <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                           <path d="M2 12C3.8 7.8 7.4 5 12 5C16.6 5 20.2 7.8 22 12C20.2 16.2 16.6 19 12 19C7.4 19 3.8 16.2 2 12Z" stroke-width="1.8" />
                           <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                         </svg>
-                      </button>
+                      </button> -->
 
                      
                        <a href="customer-form.php" class="icon edit">
@@ -126,12 +126,12 @@
                   <td>₹3,25,000</td>
                   <td>
                     <div class="custdash-actions">
-                      <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
+                      <!-- <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                           <path d="M2 12C3.8 7.8 7.4 5 12 5C16.6 5 20.2 7.8 22 12C20.2 16.2 16.6 19 12 19C7.4 19 3.8 16.2 2 12Z" stroke-width="1.8" />
                           <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                         </svg>
-                      </button>
+                      </button> -->
 
                    <a href="customer-form.php" class="icon edit">
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -163,12 +163,12 @@
                   <td>₹2,15,000</td>
                   <td>
                     <div class="custdash-actions">
-                      <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
+                      <!-- <button type="button" class="custdash-action-btn custdash-view-btn" title="View">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                           <path d="M2 12C3.8 7.8 7.4 5 12 5C16.6 5 20.2 7.8 22 12C20.2 16.2 16.6 19 12 19C7.4 19 3.8 16.2 2 12Z" stroke-width="1.8" />
                           <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                         </svg>
-                      </button>
+                      </button> -->
                     <a href="customer-form.php" class="icon edit">
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path d="M8 2H3.33333C2.97971 2 2.64057 2.14048 2.39052 2.39052C2.14048 2.64057 2 2.97971 2 3.33333V12.6667C2 13.0203 2.14048 13.3594 2.39052 13.6095C2.64057 13.8595 2.97971 14 3.33333 14H12.6667C13.0203 14 13.3594 13.8595 13.6095 13.6095C13.8595 13.3594 14 13.0203 14 12.6667V8" stroke="#4A5565" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />

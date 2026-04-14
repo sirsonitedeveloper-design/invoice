@@ -475,11 +475,52 @@ window.location.href = "edit-firm.php?id=" + encodeURIComponent(id);        });
   })();
 </script>
 <script>
+
+
   document.querySelector(".newproduct-btn-cancel").addEventListener("click", function() {
     window.history.back();
   });
 </script>
 
+
+<!-- ==========================================product list filter==================================== -->
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const searchInput = document.getElementById("prodlistxSearch");
+  const filterBtn = document.getElementById("prodlistxFilterBtn");
+  const tableRows = document.querySelectorAll("#prodlistxTableBody tr");
+
+  let selectedCategory = "";
+
+  function applyFilter() {
+    const searchValue = searchInput.value.toLowerCase();
+
+    tableRows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const rowCategory = (row.getAttribute("data-category") || "").toLowerCase();
+
+      const matchSearch = text.includes(searchValue);
+      const matchCategory =
+        selectedCategory === "" || rowCategory.includes(selectedCategory);
+
+      row.style.display = (matchSearch && matchCategory) ? "" : "none";
+    });
+  }
+
+  searchInput.addEventListener("keyup", applyFilter);
+
+  filterBtn.addEventListener("click", function () {
+    const category = prompt("Enter category (Rings, Necklaces...)");
+
+    if (category === null) return;
+
+    selectedCategory = category.trim().toLowerCase();
+    applyFilter();
+  });
+
+});
+</script>
 <script>
   /*================================
    07)   categories.php start
@@ -991,28 +1032,35 @@ window.location.href = "edit-firm.php?id=" + encodeURIComponent(id);        });
 </script>
 
 <!-- ========================templates============================ -->
-<script id="template-click-js">
-  const cards = document.querySelectorAll('.custdash-template-card');
-
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-
-      // remove active from all
-      cards.forEach(c => c.classList.remove('active'));
-
-      // add active to clicked
-      card.classList.add('active');
-
-    });
-  });
-</script>
-
 <script>
-  function openPreview(page) {
-    window.location.href = page;
-  }
-</script>
+const cards = document.querySelectorAll(".invtpl-card");
 
+cards.forEach(card => {
+  card.addEventListener("click", function () {
+
+    // remove active from all
+    cards.forEach(c => c.classList.remove("invtpl-card-active"));
+
+    // add active to clicked
+    card.classList.add("invtpl-card-active");
+
+  });
+});
+</script>
+<script>
+document.querySelectorAll(".invtpl-preview-btn").forEach(btn => {
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+
+    const card = btn.closest(".invtpl-card");
+    const iframe = card.querySelector(".invtpl-thumb iframe");
+
+    if (iframe) {
+      window.open(iframe.src, "_blank"); // opens template page
+    }
+  });
+});
+</script>
 <!-- =====================================catergory details page============================ -->
 <script>
   function openCategory(category) {

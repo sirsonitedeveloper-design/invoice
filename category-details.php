@@ -24,7 +24,7 @@
             </div>
           </div>
 
-          <button
+          <!-- <button
             type="button"
             class="category-details-closeicon"
             id="categoryDetailsCloseIcon"
@@ -33,7 +33,7 @@
               <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
-          </button>
+          </button> -->
         </div>
 
         <div class="category-details-body">

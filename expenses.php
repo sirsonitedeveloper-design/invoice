@@ -40,7 +40,7 @@
                   <th>AMOUNT</th>
                   <th>DATE</th>
                   <th>ADDED BY</th>
-                  <th class="text-center">ACTIONS</th>
+                  <th >ACTIONS</th>
                 </tr>
               </thead>
 
